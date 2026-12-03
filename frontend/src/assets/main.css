@@ -1,0 +1,648 @@
+/** Общие стили кабинета: токены и повторяющиеся блоки. */
+
+:root {
+  /* поверхности и границы */
+  --cabinet-bg: #f4f6f9;
+  --cabinet-surface: #fff;
+  --cabinet-border: #e2e6ec;
+  --cabinet-border-soft: #eef1f5;
+  --cabinet-muted: #667085;
+  --cabinet-text: #1b2333;
+
+  /* акценты */
+  --cabinet-accent: #24507f;
+  --cabinet-accent-hover: #1c3f64;
+  --cabinet-ok-bg: #e7f6ec;
+  --cabinet-ok-text: #14663a;
+  --cabinet-off-bg: #fbeaea;
+  --cabinet-off-text: #8a2c2c;
+  --cabinet-warn-bg: #fff6e5;
+  --cabinet-warn-border: #f0c67d;
+  --cabinet-neutral-bg: #eef1f5;
+  --cabinet-neutral-text: #4a5768;
+
+  /* геометрия: одна шкала вместо случайных значений */
+  --cabinet-radius: 10px;
+  --cabinet-radius-sm: 8px;
+  --cabinet-radius-pill: 999px;
+  --cabinet-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+  /* отступы */
+  --cabinet-gap: 0.5rem;
+  --cabinet-pad-card: 1.1rem 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cabinet-bg);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--cabinet-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* числа не должны «плясать» при обновлении данных */
+td,
+.stat__value,
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.page {
+  padding: 1.25rem 1.5rem 2.5rem;
+  max-width: 1240px;
+}
+
+.page__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+.page__hint {
+  margin: 0 0 1.25rem;
+  color: var(--cabinet-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  max-width: 76ch;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid--cards {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+@media (min-width: 1100px) {
+  .grid--cards { grid-template-columns: repeat(5, 1fr); }
+}
+
+.grid--split {
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid--split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.muted {
+  color: var(--cabinet-muted);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Карточки                                                            */
+/* ------------------------------------------------------------------ */
+
+.card {
+  background: var(--cabinet-surface);
+  border: 1px solid var(--cabinet-border);
+  border-radius: var(--cabinet-radius);
+  padding: var(--cabinet-pad-card);
+  box-shadow: var(--cabinet-shadow);
+}
+
+.card__title {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Показатели                                                          */
+/* ------------------------------------------------------------------ */
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  background: var(--cabinet-surface);
+  border: 1px solid var(--cabinet-border);
+  border-radius: var(--cabinet-radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--cabinet-shadow);
+}
+
+.stat--warn .stat__value {
+  color: #8a5a00;
+}
+
+.stat--ok .stat__value {
+  color: #14663a;
+}
+
+.stat__value {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat__label {
+  color: var(--cabinet-muted);
+  font-size: 0.83rem;
+  line-height: 1.35;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Списки                                                              */
+/* ------------------------------------------------------------------ */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list__item {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--cabinet-border-soft);
+}
+
+.list__item:last-child {
+  border-bottom: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Таблицы                                                             */
+/* ------------------------------------------------------------------ */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  table-layout: auto;
+}
+
+.table th {
+  text-align: left;
+  color: var(--cabinet-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--cabinet-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-bottom: 1px solid var(--cabinet-border-soft);
+  vertical-align: middle;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* суммы и даты читаются по правому краю */
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table th.num {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ */
+/* Бейджи                                                              */
+/* ------------------------------------------------------------------ */
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--cabinet-radius-pill);
+  background: var(--cabinet-neutral-bg);
+  color: var(--cabinet-neutral-text);
+  white-space: nowrap;
+}
+
+.badge--ok {
+  background: var(--cabinet-ok-bg);
+  color: var(--cabinet-ok-text);
+}
+
+.badge--off {
+  background: var(--cabinet-off-bg);
+  color: var(--cabinet-off-text);
+}
+
+.badge--info {
+  background: #e8eefb;
+  color: #1e3f7a;
+}
+
+.badge--warn {
+  background: var(--cabinet-warn-bg);
+  color: #8a5a12;
+}
+
+/* ------------------------------------------------------------------ */
+/* Поля, кнопки, ссылки                                                */
+/* ------------------------------------------------------------------ */
+
+.input {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--cabinet-border);
+  border-radius: var(--cabinet-radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+.input:focus-visible,
+/* Фокус показываем одним кольцом вокруг поля. Двойная рамка (контур браузера
+   плюс своя рамка) на телефоне выглядит как дефект вёрстки. */
+.area:focus-visible {
+  outline: none;
+  border-color: var(--cabinet-accent);
+  box-shadow: 0 0 0 3px rgba(36, 80, 127, 0.16);
+}
+
+.input--wide {
+  width: 100%;
+  max-width: 520px;
+}
+
+.area {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--cabinet-border);
+  border-radius: var(--cabinet-radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.5;
+  background: #fff;
+  width: 100%;
+  resize: vertical;
+}
+
+.btn {
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--cabinet-border);
+  background: #fff;
+  border-radius: var(--cabinet-radius-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f4f6f9;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cabinet-accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn--primary {
+  background: var(--cabinet-accent);
+  border-color: var(--cabinet-accent);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--cabinet-accent-hover);
+  border-color: var(--cabinet-accent-hover);
+}
+
+.btn--small {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+.btn--danger {
+  color: var(--cabinet-off-text);
+  border-color: #e7c4c4;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #fbeaea;
+}
+
+.link {
+  color: var(--cabinet-accent);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* Служебные блоки                                                     */
+/* ------------------------------------------------------------------ */
+
+.empty {
+  color: var(--cabinet-muted);
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.error-box {
+  background: var(--cabinet-off-bg);
+  border: 1px solid #eec6c6;
+  color: var(--cabinet-off-text);
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--cabinet-radius-sm);
+  font-size: 0.9rem;
+}
+
+.notice {
+  background: #eef4fb;
+  border: 1px solid #ccdcef;
+  color: #24476f;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--cabinet-radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+/* Превью сообщения в списках.
+   Обрезка с многоточием работает только на блочном элементе: строчный span
+   игнорирует overflow, и длинный текст уезжает поверх соседних колонок.
+   Блочный элемент с overflow ещё и обнуляет минимальную ширину ячейки, поэтому
+   колонка слушается заданной ширины, а не растягивается под текст. */
+.snippet {
+  display: block;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Лента сообщений                                                     */
+/* ------------------------------------------------------------------ */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem;
+  background: var(--cabinet-surface);
+  border: 1px solid var(--cabinet-border);
+  border-radius: var(--cabinet-radius);
+  min-height: 340px;
+}
+
+.chat__bubble {
+  max-width: 76%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 0.94rem;
+  word-break: break-word;
+}
+
+.chat__bubble--in {
+  align-self: flex-start;
+  background: var(--cabinet-neutral-bg);
+  border-bottom-left-radius: 4px;
+}
+
+.chat__bubble--out {
+  align-self: flex-end;
+  background: var(--cabinet-accent);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat__meta {
+  font-size: 0.75rem;
+  color: var(--cabinet-muted);
+  margin-top: 0.15rem;
+}
+
+.chat__composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.chat__composer input {
+  flex: 1;
+}
+
+/* На телефоне панель ввода закреплена внизу: писать можно, не дочитывая
+   переписку до конца. Место она не отнимает, потому что остаётся в потоке
+   и на последнем экране встаёт на своё обычное место. */
+@media (max-width: 700px) {
+  .chat__composer {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    background: var(--cabinet-bg);
+    padding: 0.55rem 0 0.35rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.tool-call {
+  font-size: 0.78rem;
+  background: #f5f7fa;
+  border: 1px dashed #ccd4de;
+  border-radius: var(--cabinet-radius-sm);
+  padding: 0.4rem 0.65rem;
+  color: #4a5768;
+  align-self: flex-start;
+  max-width: 100%;
+  line-height: 1.5;
+}
+
+.tool-call__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  color: var(--cabinet-muted);
+}
+
+.tool-call__raw {
+  margin-top: 0.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #6b7787;
+}
+
+/* Стили PrimeVue перебивают правило браузера для закрытого details,
+   поэтому технические детали прячем явно. */
+.tool-call:not([open]) .tool-call__raw {
+  display: none;
+}
+
+/* Списки на телефоне: карточки вместо таблиц.
+   Таблица с шестью колонками шире экрана, уезжает вбок и разваливается,
+   поэтому на узком экране показываем тот же набор данных столбиком. */
+.cards {
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cards__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--cabinet-surface);
+  border: 1px solid var(--cabinet-border);
+  border-radius: var(--cabinet-radius);
+  box-shadow: var(--cabinet-shadow);
+}
+
+.cards__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.cards__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.cards__label {
+  color: var(--cabinet-muted);
+  flex: 0 0 auto;
+}
+
+.cards__value {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cards__text {
+  font-size: 0.85rem;
+  color: var(--cabinet-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Длинное превью сообщения не должно растягивать карточку на весь экран. */
+.cards__text--clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .table-scroll {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+  }
+
+  .page {
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  /* фильтры в одну колонку: иначе поле поиска обрезается и панель рвётся */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .toolbar .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .toolbar .row > * {
+    width: 100%;
+    /* min-width задан в разметке под широкий экран: на телефоне он мешает */
+    min-width: 0 !important;
+  }
+
+  .toolbar .p-inputtext,
+  .toolbar .p-select,
+  .toolbar .p-button {
+    width: 100%;
+  }
+}
+
+/* Таблица с длинным текстом в ячейке: при автоматической раскладке колонка
+   растягивается под самый длинный текст, и таблица уезжает за край карточки.
+   Фиксированная раскладка берёт ширины из долей, заданных у колонок. */
+.table-scroll--fixed table {
+  table-layout: fixed;
+}
