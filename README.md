@@ -47,7 +47,3 @@ cd frontend && npm install && npm run dev
 ```bash
 cd backend && pytest
 ```
-
-## Статус
-
-Личный проект, демонстрация агентного подхода. Коммерческих заказчиков не было.
